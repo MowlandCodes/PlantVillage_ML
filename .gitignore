@@ -11,3 +11,14 @@ wheels
 
 # Jupyter
 .ipynb_checkpoints
+
+# Latex Build Artifacts
+*.toc
+*.aux
+*.log
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz

@@ -1,0 +1,112 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[indonesian]{babel}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\title{Klasifikasi Penyakit Daun Tomat pada Dataset PlantVillage:\\
+	Perbandingan CNN Baseline, Regularisasi, dan Transfer Learning MobileNetV2}
+
+\author{
+	\IEEEauthorblockN{M. Faridh Maulana}
+	\IEEEauthorblockA{
+		Program Studi Teknik Informatika\\
+		Universitas Darussalam Gontor\\
+		Email: \textit{email@unida.gontor.ac.id}}
+}
+
+\maketitle
+
+\begin{abstract}
+	\textit{[TODO: Tulis abstrak di sini setelah eksperimen selesai. Cakup: masalah klasifikasi penyakit daun tomat, dataset PlantVillage (subset tomat, N gambar, 10 kelas), tiga skenario eksperimen (CNN baseline, CNN + augmentation + dropout, transfer learning MobileNetV2), dan hasil utama (akurasi/F1 terbaik + temuan analisis).]}
+\end{abstract}
+
+\begin{IEEEkeywords}
+	deep learning, convolutional neural network, transfer learning, MobileNetV2, plant disease classification, PlantVillage
+\end{IEEEkeywords}
+
+\section{Introduction}
+\textit{[TODO: 3--5 paragraf. Kutip referensi, misalnya \cite{mohanty2016}, \cite{hughes2015}.]}
+
+\section{Related Work}
+\textit{[TODO: Ringkas penelitian terkait. Minimal 5 referensi ilmiah total di paper, format IEEE \cite{mohanty2016}, \cite{hughes2015}, \cite{howard2017}, \cite{tan2019}, \cite{he2016}.]}
+
+\section{Methodology}
+
+\subsection{Dataset}
+Penelitian ini menggunakan subset tanaman tomat dari dataset PlantVillage \cite{hughes2015}, yang terdiri dari \textit{[TODO: N]} citra daun dalam 10 kelas (9 kelas penyakit dan 1 kelas sehat).
+\textit{[TODO: Tambahkan tabel distribusi kelas + contoh gambar per kelas.]}
+
+Dataset dibagi menjadi data training (70\%), validation (15\%), dan testing (15\%) secara stratified.
+
+\subsection{Preprocessing}
+\textit{[TODO: Jelaskan pipeline preprocessing.]}
+
+\subsection{Baseline Model}
+\textit{[TODO: Jelaskan arsitektur CNN baseline.]}
+
+\subsection{Model Utama: Transfer Learning MobileNetV2}
+\textit{[TODO: Jelaskan konfigurasi transfer learning \cite{howard2017}.]}
+
+\subsection{Konfigurasi Training}
+Seluruh eksperimen menggunakan loss function Cross-Entropy dan optimizer Adam.
+\textit{[TODO: Lengkapi detail per eksperimen pada Tabel~\ref{tab:eksperimen}.]}
+
+\section{Experimental Setup}
+Tiga skenario eksperimen dirancang untuk menganalisis pengaruh data augmentation, regularisasi, dan transfer learning, sebagaimana dirangkum pada Tabel~\ref{tab:eksperimen}.
+
+\begin{table}[htbp]
+	\caption{Desain Eksperimen}
+	\label{tab:eksperimen}
+	\centering
+	\begin{tabular}{clcc}
+		\toprule
+		\textbf{Exp.} & \textbf{Model}          & \textbf{LR} & \textbf{Augmentasi} \\
+		\midrule
+		E1            & CNN Baseline            & 0.001       & Tidak               \\
+		E2            & CNN + Dropout           & 0.001       & Ya                  \\
+		E3            & MobileNetV2 (fine-tune) & 0.0001      & Ya                  \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Metrik evaluasi yang digunakan adalah accuracy, precision, recall, F1-score (macro), dan confusion matrix pada data testing.
+
+\section{Results and Discussion}
+
+\subsection{Hasil Eksperimen}
+\begin{table}[htbp]
+	\caption{Hasil Evaluasi pada Data Testing}
+	\label{tab:hasil}
+	\centering
+	\begin{tabular}{lcccc}
+		\toprule
+		\textbf{Exp.} & \textbf{Acc} & \textbf{Prec} & \textbf{Rec} & \textbf{F1} \\
+		\midrule
+		E1            & --           & --            & --           & --          \\
+		E2            & --           & --            & --           & --          \\
+		E3            & --           & --            & --           & --          \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+\textit{[TODO: Isi Tabel~\ref{tab:hasil} dari hasil nyata. Jangan ada angka karangan.]}
+
+\subsection{Analisis Training (Overfitting/Underfitting)}
+\textit{[TODO: Sisipkan gambar kurva loss/accuracy per eksperimen dan analisis.]}
+
+\subsection{Error Analysis}
+\textit{[TODO: Sisipkan confusion matrix model terbaik + contoh citra salah prediksi.]}
+
+\section{Conclusion}
+\textit{[TODO: 2--3 paragraf.]}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
